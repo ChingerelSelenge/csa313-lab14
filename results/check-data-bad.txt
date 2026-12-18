@@ -1,0 +1,10 @@
+DATA QUALITY CHECK FAILED: users-bad.csv
+Total errors: 8
+- Row count: expected 20, found 27
+- Row 22: duplicate user_id 'U001'
+- Row 23: duplicate email 'arden.veyra@example.com'
+- Row 24: invalid email 'invalid-email'
+- Row 25: age out of range '0'
+- Row 26: age out of range '125'
+- Row 27: full_name is empty
+- Row 28: age is not an integer 'twenty'

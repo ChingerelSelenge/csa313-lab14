@@ -1,0 +1,3 @@
+DATA QUALITY CHECK PASSED: users.csv
+Total records: 20
+All data quality checks passed.
