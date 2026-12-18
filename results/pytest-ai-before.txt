@@ -1,0 +1,128 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /home/chingerel/Documents/Projects/csa313/labs/csa313-lab14/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/chingerel/Documents/Projects/csa313/labs/csa313-lab14
+configfile: pyproject.toml
+collecting ... collected 21 items
+
+tests_ai/test_validators.py::test_valid_email_returns_true[user@example.com] PASSED [  4%]
+tests_ai/test_validators.py::test_valid_email_returns_true[student@must.edu.mn] PASSED [  9%]
+tests_ai/test_validators.py::test_valid_email_returns_true[a@b.co] PASSED [ 14%]
+tests_ai/test_validators.py::test_invalid_email_without_valid_local_part[userexample.com] PASSED [ 19%]
+tests_ai/test_validators.py::test_invalid_email_without_valid_local_part[] PASSED [ 23%]
+tests_ai/test_validators.py::test_invalid_email_without_valid_local_part[@example.com] FAILED [ 28%]
+tests_ai/test_validators.py::test_email_must_contain_exactly_one_at_symbol[user@@example.com] FAILED [ 33%]
+tests_ai/test_validators.py::test_email_must_contain_exactly_one_at_symbol[user@example@com] FAILED [ 38%]
+tests_ai/test_validators.py::test_email_domain_must_contain_dot[user@example] FAILED [ 42%]
+tests_ai/test_validators.py::test_email_domain_must_contain_dot[student@must] FAILED [ 47%]
+tests_ai/test_validators.py::test_test_com_domain_is_rejected PASSED     [ 52%]
+tests_ai/test_validators.py::test_password_shorter_than_8_is_weak[] PASSED [ 57%]
+tests_ai/test_validators.py::test_password_shorter_than_8_is_weak[abc] PASSED [ 61%]
+tests_ai/test_validators.py::test_password_shorter_than_8_is_weak[1234567] PASSED [ 66%]
+tests_ai/test_validators.py::test_password_shorter_than_8_is_weak[Abc1234] PASSED [ 71%]
+tests_ai/test_validators.py::test_password_without_digit_or_letter_is_medium[abcdefgh] PASSED [ 76%]
+tests_ai/test_validators.py::test_password_without_digit_or_letter_is_medium[12345678] PASSED [ 80%]
+tests_ai/test_validators.py::test_password_with_digit_and_letter_is_strong[abc12345] PASSED [ 85%]
+tests_ai/test_validators.py::test_password_with_digit_and_letter_is_strong[Password1] PASSED [ 90%]
+tests_ai/test_validators.py::test_password_with_digit_and_letter_is_strong[1234abcd] PASSED [ 95%]
+tests_ai/test_validators.py::test_password_length_boundary_at_8 PASSED   [100%]
+
+=================================== FAILURES ===================================
+__________ test_invalid_email_without_valid_local_part[@example.com] ___________
+
+email = '@example.com'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "userexample.com",
+            "",
+            "@example.com",
+        ],
+    )
+    def test_invalid_email_without_valid_local_part(email):
+        """@ байхгүй эсвэл @-ийн өмнөх хэсэг хоосон бол False."""
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@example.com')
+
+tests_ai/test_validators.py:34: AssertionError
+_______ test_email_must_contain_exactly_one_at_symbol[user@@example.com] _______
+
+email = 'user@@example.com'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "user@@example.com",
+            "user@example@com",
+        ],
+    )
+    def test_email_must_contain_exactly_one_at_symbol(email):
+        """И-мэйлд @ тэмдэгт яг нэг байна."""
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@@example.com')
+
+tests_ai/test_validators.py:46: AssertionError
+_______ test_email_must_contain_exactly_one_at_symbol[user@example@com] ________
+
+email = 'user@example@com'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "user@@example.com",
+            "user@example@com",
+        ],
+    )
+    def test_email_must_contain_exactly_one_at_symbol(email):
+        """И-мэйлд @ тэмдэгт яг нэг байна."""
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@example@com')
+
+tests_ai/test_validators.py:46: AssertionError
+_______________ test_email_domain_must_contain_dot[user@example] _______________
+
+email = 'user@example'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "user@example",
+            "student@must",
+        ],
+    )
+    def test_email_domain_must_contain_dot(email):
+        """@-ийн дараах домэйн дор хаяж нэг цэгтэй байна."""
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@example')
+
+tests_ai/test_validators.py:58: AssertionError
+_______________ test_email_domain_must_contain_dot[student@must] _______________
+
+email = 'student@must'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "user@example",
+            "student@must",
+        ],
+    )
+    def test_email_domain_must_contain_dot(email):
+        """@-ийн дараах домэйн дор хаяж нэг цэгтэй байна."""
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('student@must')
+
+tests_ai/test_validators.py:58: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai/test_validators.py::test_invalid_email_without_valid_local_part[@example.com]
+FAILED tests_ai/test_validators.py::test_email_must_contain_exactly_one_at_symbol[user@@example.com]
+FAILED tests_ai/test_validators.py::test_email_must_contain_exactly_one_at_symbol[user@example@com]
+FAILED tests_ai/test_validators.py::test_email_domain_must_contain_dot[user@example]
+FAILED tests_ai/test_validators.py::test_email_domain_must_contain_dot[student@must]
+========================= 5 failed, 16 passed in 0.06s =========================

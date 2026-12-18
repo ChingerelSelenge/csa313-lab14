@@ -1,0 +1,10 @@
+Python:
+Python 3.13.5
+Pytest:
+pytest 9.2.0
+Node:
+v20.19.2
+npm:
+9.2.0
+Playwright:
+Version 1.62.1
