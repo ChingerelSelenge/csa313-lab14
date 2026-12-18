@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /home/chingerel/Documents/Projects/csa313/labs/csa313-lab14/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/chingerel/Documents/Projects/csa313/labs/csa313-lab14
+configfile: pyproject.toml
+testpaths: tests_ai, test_check_staff.py
+collecting ... collected 23 items
+
+tests_ai/test_validators.py::test_valid_email_returns_true[user@example.com] PASSED [  4%]
+tests_ai/test_validators.py::test_valid_email_returns_true[student@must.edu.mn] PASSED [  8%]
+tests_ai/test_validators.py::test_valid_email_returns_true[a@b.co] PASSED [ 13%]
+tests_ai/test_validators.py::test_invalid_email_without_valid_local_part[userexample.com] PASSED [ 17%]
+tests_ai/test_validators.py::test_invalid_email_without_valid_local_part[] PASSED [ 21%]
+tests_ai/test_validators.py::test_invalid_email_without_valid_local_part[@example.com] PASSED [ 26%]
+tests_ai/test_validators.py::test_email_must_contain_exactly_one_at_symbol[user@@example.com] PASSED [ 30%]
+tests_ai/test_validators.py::test_email_must_contain_exactly_one_at_symbol[user@example@com] PASSED [ 34%]
+tests_ai/test_validators.py::test_email_domain_must_contain_dot[user@example] PASSED [ 39%]
+tests_ai/test_validators.py::test_email_domain_must_contain_dot[student@must] PASSED [ 43%]
+tests_ai/test_validators.py::test_test_com_domain_is_rejected PASSED     [ 47%]
+tests_ai/test_validators.py::test_password_shorter_than_8_is_weak[] PASSED [ 52%]
+tests_ai/test_validators.py::test_password_shorter_than_8_is_weak[abc] PASSED [ 56%]
+tests_ai/test_validators.py::test_password_shorter_than_8_is_weak[1234567] PASSED [ 60%]
+tests_ai/test_validators.py::test_password_shorter_than_8_is_weak[Abc1234] PASSED [ 65%]
+tests_ai/test_validators.py::test_password_without_digit_or_letter_is_medium[abcdefgh] PASSED [ 69%]
+tests_ai/test_validators.py::test_password_without_digit_or_letter_is_medium[12345678] PASSED [ 73%]
+tests_ai/test_validators.py::test_password_with_digit_and_letter_is_strong[abc12345] PASSED [ 78%]
+tests_ai/test_validators.py::test_password_with_digit_and_letter_is_strong[Password1] PASSED [ 82%]
+tests_ai/test_validators.py::test_password_with_digit_and_letter_is_strong[1234abcd] PASSED [ 86%]
+tests_ai/test_validators.py::test_password_length_boundary_at_8 PASSED   [ 91%]
+test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [ 95%]
+test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [100%]
+
+============================== 23 passed in 0.04s ==============================
