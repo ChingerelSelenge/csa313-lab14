@@ -41,8 +41,7 @@ def test_u1_exact_duplicate_is_found():
 def test_u1_clean_rows_have_no_duplicates():
     rows = rows_of(row(), row(staff_id="S10002", firstname="Сүх", email="sukh.b@example.edu"))
     assert check_uniqueness(rows) == []
-
-# TODO: U2 болон бусад 5 хэмжүүрийн тестүүд
+    
 
 def test_u2_same_staff_id_different_person_is_found():
     rows = rows_of(
