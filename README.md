@@ -172,6 +172,7 @@ Unit test-ийн үр дүн:
 - `test_check_staff.py`
 - `DQ_REPORT.md`
 - `results/staff-final.txt`
+│   └── ajil5-ai-input.txt
 - `results/pytest-final.txt`
 - `results/ajil5-ai-input.txt`
 
@@ -222,6 +223,7 @@ csa313-lab14/
 │   ├── check-data-bad.txt
 │   ├── pytest-final.txt
 │   └── staff-final.txt
+│   └── ajil5-ai-input.txt
 ├── tests_ai/
 ├── tests_ai_code_only/
 ├── tests_pw/
