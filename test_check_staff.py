@@ -6,6 +6,7 @@
 Ажиллуулах:  pytest -v
 """
 from check_staff import (
+    load,
     check_uniqueness,
     check_completeness,
     check_validity,
@@ -316,4 +317,34 @@ def test_k_anonymity_custom_quasi_identifiers():
 
     assert result == [
         (4, "K1 quasi-identifier бүлэгт ганцаараа байна")
+    ]
+
+def test_completeness_optional_placeholder_values_are_found():
+    rows = rows_of(
+        row(ext_phone="0"),
+        row(room="-"),
+        row(room="мэдээлэл байхгvй"),
+        row(room=" "),
+    )
+
+    result = check_completeness(rows)
+
+    assert (2, "C2 ext_phone орлуулагч утга") in result
+    assert (3, "C2 room орлуулагч утга") in result
+    assert (4, "C2 room орлуулагч утга") in result
+    assert (5, "C2 room орлуулагч утга") in result
+
+
+def test_completeness_c2_detects_all_staff_optional_placeholders():
+    rows = load("staff.csv")
+
+    result = check_completeness(rows)
+
+    c2_rows = [
+        n for n, reason in result
+        if reason.startswith("C2")
+    ]
+
+    assert c2_rows == [
+        53, 85, 91, 94, 95, 152, 199, 219, 233, 259
     ]

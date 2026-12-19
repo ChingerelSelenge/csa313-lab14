@@ -59,8 +59,27 @@ def check_uniqueness(rows):
 
 
 # ------------------------------------------------------------------ Completeness
+
+def is_placeholder(value):
+    """Хоосон болон орлуулагч утгыг танина."""
+    normalized = value.strip().lower()
+
+    # Латин v үсгийг кирилл ү болгон хэвийн болгоно.
+    normalized = normalized.replace("v", "ү")
+
+    return normalized in {
+        "",
+        "-",
+        "0",
+        "мэдээлэл байхгүй",
+    }
+
+
 def check_completeness(rows):
-    """C1: Заавал талбарын утга байхгүй эсэхийг шалгана."""
+    """
+    C1: Заавал бөглөх талбар хоосон эсвэл орлуулагч утгатай.
+    C2: Optional ext_phone, room талбарт орлуулагч утга оруулсан.
+    """
     found = []
 
     required_fields = [
@@ -76,14 +95,27 @@ def check_completeness(rows):
         "updated_at",
     ]
 
-    missing_values = {"", "-", "0", "мэдээлэл байхгүй"}
+    optional_fields = [
+        "ext_phone",
+        "room",
+    ]
 
     for n, r in rows:
+        # C1 — Заавал бөглөх талбар
         for field in required_fields:
-            value = r.get(field, "").strip()
+            value = r.get(field, "")
 
-            if value.lower() in missing_values:
+            if is_placeholder(value):
                 found.append((n, f"C1 {field} утга дутуу"))
+
+        # C2 — Optional талбарт орлуулагч утга ашигласан эсэх
+        for field in optional_fields:
+            raw_value = r.get(field, "")
+
+            # Жинхэнэ хоосон утгыг optional тул зөвшөөрнө.
+            # Харин зай, 0, -, мэдээлэл байхгүй зэрэг нь зөрчил.
+            if raw_value != "" and is_placeholder(raw_value):
+                found.append((n, f"C2 {field} орлуулагч утга"))
 
     return found
 
@@ -95,13 +127,13 @@ def check_validity(rows):
     for n, r in rows:
         # V1: Ажилтны ID нь S + 5 оронтой тоо байх
         staff_id = r.get("staff_id", "").strip()
-        if staff_id and staff_id not in {"-", "0", "мэдээлэл байхгүй"}:
+        if staff_id and not is_placeholder(staff_id):
             if not re.fullmatch(r"S\d{5}", staff_id):
                 found.append((n, "V1 staff_id формат буруу"))
 
         # V2: И-мэйл local@domain.tld хэлбэртэй байх
         email = r.get("email", "").strip()
-        if email and email not in {"-", "0", "мэдээлэл байхгүй"}:
+        if email and not is_placeholder(email):
             if not re.fullmatch(
                 r"[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)+",
                 email
@@ -110,13 +142,13 @@ def check_validity(rows):
 
         # V3: Өрөөний утга 3 оронтой, эсвэл 3 орон + кирилл жижиг үсэг
         room = r.get("room", "").strip()
-        if room and room not in {"-", "0", "мэдээлэл байхгүй"}:
+        if room and not is_placeholder(room):
             if not re.fullmatch(r"\d{3}[а-яёөү]?", room):
                 found.append((n, "V3 room формат буруу"))
 
         # V4: Өргөтгөлийн утас 4 оронтой байх
         phone = r.get("ext_phone", "").strip()
-        if phone and phone not in {"-", "0", "мэдээлэл байхгүй"}:
+        if phone and not is_placeholder(phone):
             if not re.fullmatch(r"\d{4}", phone):
                 found.append((n, "V4 ext_phone формат буруу"))
 
@@ -124,7 +156,7 @@ def check_validity(rows):
         for field in ("hire_date", "updated_at"):
             value = r.get(field, "").strip()
 
-            if value and value not in {"-", "0", "мэдээлэл байхгүй"}:
+            if value and not is_placeholder(value):
                 try:
                     parsed_date = date.fromisoformat(value)
 
